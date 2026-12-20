@@ -2,6 +2,11 @@
   "name": "how-i-guessed-your-mother",
   "main": "worker/index.ts",
   "compatibility_date": "2025-03-01",
+  // Build the Vite app into ./dist before deploying, so `wrangler deploy`
+  // works even when the CI deploy step has no separate build command.
+  "build": {
+    "command": "pnpm run build"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS"
