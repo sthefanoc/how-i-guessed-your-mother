@@ -312,12 +312,23 @@ function parseDialogueRow(row) {
   if (/^(scene|act|part|cut|flashback|title|written|directed)\b/i.test(speakerWithoutAsides)) {
     return null;
   }
-  if (/[!?]|\.\s|^(i|it's|here's|oh|okay|ok|answer|bottom line|pattern|and|but|so)\b/i.test(speakerWithoutAsides)) {
+  if (/[!?]|(?<!\b(?:Mr|Mrs|Ms|Dr|St|Jr|Sr))\.\s|^(i|it's|here's|oh|okay|ok|answer|bottom line|pattern|and|but|so)\b/i.test(speakerWithoutAsides)) {
     return null;
   }
   const speaker = normalizeSpeaker(rawSpeaker);
   if (!speaker) return null;
   return { speaker, text: cleanSpoken(match[2]) };
+}
+
+const LOCATION_WORDS =
+  /\b(apartment|bar|maclaren'?s|pub|restaurant|office|street|hallway|kitchen|bedroom|living room|hospital|church|hotel|park|roof|rooftop|car|cab|taxi|airport|station|studio|club|diner|lobby|outside|inside|exterior|interior|flashback|later|morning|night|evening|day|gnb|wedding|party|room|house|home|school|college|wesleyan|farhampton|new jersey|chicago|minnesota|subway|train|stairs|elevator|street)\b/i;
+const SPEECH_WORDS =
+  /\b(i|i'm|i've|i'll|you|you're|we|we're|me|my|your|he|she|they|it's|is|are|was|were|do|don't|did|can|can't|got|gonna|want|know|think|go|come|let's|oh|hey|yeah|no|okay|what|why|how|please|thanks|sorry|wait)\b/i;
+
+function isLocationHeader(row) {
+  if (/[.!?,…"]$/.test(row) || row.includes(':')) return false;
+  if (row.split(/\s+/).length > 5 || !/^[A-Z]/.test(row)) return false;
+  return LOCATION_WORDS.test(row) && !SPEECH_WORDS.test(row);
 }
 
 function isSceneBreak(row) {
@@ -327,8 +338,9 @@ function isSceneBreak(row) {
   if (/^\(?\s*(cut to|later|flashback|back to|end of flashback|meanwhile|the next|that night|the following)\b/i.test(row)) {
     return true;
   }
-  // Bare location headers such as "Ted's apartment" or "MacLaren's"
-  if (!/[.!?,…"]$/.test(row) && !row.includes(':') && row.split(/\s+/).length <= 5 && /^[A-Z]/.test(row)) {
+  // Bare location headers such as "Ted's apartment", "MacLaren's" or "The Bar".
+  // Short spoken lines ("I got to go") are not headers: they must count as gaps.
+  if (isLocationHeader(row)) {
     return true;
   }
   if (/^\(.*\b(apartment|bar|maclaren'?s|pub|restaurant|office|later|flashback|cut to)\b.*\)$/i.test(row)) {

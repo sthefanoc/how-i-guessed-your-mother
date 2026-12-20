@@ -8,7 +8,7 @@ A daily *How I Met Your Mother* dialogue guessing game inspired by Wordle. Kids,
 - **Expand Surrounding Context:** Stuck on one line? Reveal the **previous line** or **next line** from the episode transcript — up to **5 extra lines** (6 sentences total).
 - **Anonymized Speakers:** While guessing, characters appear as `SPEAKER A`, `SPEAKER B`, etc. so names don't immediately give away the season.
 - **3 Attempts:** On each attempt, pick both the **Season** and **Episode**. Every attempt logs how many sentences you used and checks whether you got the **correct season** and **correct episode**.
-- **Bonus Round ("Guess who said that line"):** After solving the episode or using all 3 attempts, use a searchable character autocomplete (188 characters, with aliases like *Swarley* or *Scherbatsky*) to guess who spoke the opening line.
+- **Bonus Round ("Guess who said that line"):** After solving the episode or using all 3 attempts, use a searchable character autocomplete (190 characters, with aliases like *Swarley* or *Scherbatsky*) to guess who spoke the opening line.
 - **Complete Episode Info, Dual Streaks & Shareable Report:** Once the bonus round is done, real character names, episode credits (title, air date, director, writers, IMDb rating), separate **Episode Streak** and **Character Streak** trackers, and a Wordle-style shareable report (puzzle date, italicized opening line, bonus outcome, app link, native share sheet with clipboard fallback) are unlocked.
 - **Story Archive (Jan 1, 2026 – Present):** Browse Future Ted's Story Archive or step day-by-day to solve any previous daily puzzle starting from Story `#001` (`2026-01-01`), with per-date progress and chronological streak tracking.
 - **Installable PWA & ~9:00 AM Daily Reminders:** Install *How I Guessed Your Mother* to your home screen or dock (`manifest.webmanifest` + offline-capable service worker) and opt into a ~9:00 AM local-time Web Push notification when each day's story is ready.
@@ -19,7 +19,7 @@ A daily *How I Met Your Mother* dialogue guessing game inspired by Wordle. Kids,
 - **Tailwind CSS v4**
 - **Cloudflare Workers (Web Push RFC 8291/8292 + Cron Triggers + KV)**
 - **Vitest + React Testing Library**
-- Lazy-loaded per-season transcript bundles (`public/data/season-1.json` – `season-9.json`) with 3,833 filtered daily puzzle candidates
+- Lazy-loaded per-season transcript bundles (`public/data/season-1.json` – `season-9.json`) with 3,549 filtered daily puzzle candidates
 
 ## Local Development
 
